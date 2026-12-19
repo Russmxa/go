@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Open</title>
+<style>body{font:17px -apple-system,system-ui,sans-serif;margin:3em 1.5em;color:#333}a{display:inline-block;margin-top:1em;padding:.7em 1.2em;background:#0a84ff;color:#fff;border-radius:10px;text-decoration:none}</style>
+</head>
+<body>
+<p id="msg">Nothing here.</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var target = null, label = null;
+  var r = q.get('r');
+  var t = q.get('t');
+  if (r && /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$/.test(r)) {
+    target = 'x-apple-reminderkit://REMCDReminder/' + r.toUpperCase();
+    label = 'Open in Reminders';
+  } else if (t && /^v2\/[A-Za-z0-9._%:\/-]{1,400}$/.test(t)) {
+    target = 't3-thread://' + t;
+    label = 'Open in T3';
+  }
+  if (!target) return;
+  var msg = document.getElementById('msg');
+  msg.textContent = '';
+  var a = document.createElement('a');
+  a.href = target;
+  a.textContent = label;
+  msg.appendChild(a);
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
